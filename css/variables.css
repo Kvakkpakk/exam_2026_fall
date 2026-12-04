@@ -1,0 +1,30 @@
+@font-face {
+  font-family: "Nunito";
+  src: url(../assets/fonts/Nunito.ttf) format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --color-bg: #f9be00;
+  --color-text: #333129;
+  --color-text-light: #f8f402;
+  --color-primary: #f9be00;
+  --color-primary-light: #fade00;
+  --color-tertiary: #c7a228;
+
+  --font-heading: Nunito, Arial, sans-serif;
+  --font-body: Nunito, Arial, sans-serif;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(2rem, 10vw, 4rem);
+
+  --borderradius-sm: 12px;
+}
