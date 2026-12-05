@@ -15,5 +15,20 @@ export function clamp(value, min, max) {
 
 // Average of two random numbers, so values land near the middle more often than at the edges.
 export function randomBell(min, max) {
-  return Math.round((getRandomIntInRange(min, max) + randomInt(min, max)) / 2);
+  return Math.round((getRandomIntInRange(min, max) + getRandomIntInRange(min, max)) / 2);
+}
+
+// Lowercases and strips accents so "Ægir" matches "aegir" and "Lukáš" matches "lukas"
+export function normalizeText(text) {
+  return text
+    .toLowerCase()
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/đ/g, "d")
+    .replace(/ð/g, "d")
+    .replace(/þ/g, "th")
+    .replace(/ł/g, "l")
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }

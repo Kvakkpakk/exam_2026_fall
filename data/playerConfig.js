@@ -27,3 +27,5 @@ export const basketballAttributeNames = [
   "perimeterDefense",
   "interiorDefense",
 ];
+
+export const PLAYER_COUNT = 30;

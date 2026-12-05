@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <title>Player Database</title>
+    <!-- The database page should handle the case where nothing is saved (someone opens it directly), for example by redirecting to index.html or showing a "start a new game first" message.-->
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1>COURTSIDE</h1>
+    </header>
+    <main>
+      <h1>Player database</h1>
+      <search class="player-database__controls">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search first or last name"
+          aria-label="Search first or last name"
+        />
+        <fieldset class="position-filter" aria-label="Filter by position">
+          <input type="checkbox" id="positionPg" value="pg" />
+          <label for="positionPg">PG</label>
+
+          <input type="checkbox" id="positionSg" value="sg" />
+          <label for="positionSg">SG</label>
+
+          <input type="checkbox" id="positionSf" value="sf" />
+          <label for="positionSf">SF</label>
+
+          <input type="checkbox" id="positionPf" value="pf" />
+          <label for="positionPf">PF</label>
+
+          <input type="checkbox" id="positionC" value="c" />
+          <label for="positionC">C</label>
+        </fieldset>
+      </search>
+      <table class="player-table">
+        <thead class="player-table__head">
+          <tr>
+            <th scope="col" aria-label="Select player"></th>
+            <th scope="col">First name</th>
+            <th scope="col">Last name</th>
+            <th scope="col">Pos</th>
+            <th scope="col">Age</th>
+            <th scope="col">Outside shooting</th>
+            <th scope="col">Inside shooting</th>
+            <th scope="col">Passing</th>
+            <th scope="col">Rebounding</th>
+            <th scope="col">Perimeter defense</th>
+            <th scope="col">Interior defense</th>
+          </tr>
+        </thead>
+        <tbody id="playerDatabaseTableBody"></tbody>
+      </table>
+    </main>
+    <footer>
+      <p>Student project, not an official or affiliated website.</p>
+    </footer>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
