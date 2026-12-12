@@ -3,12 +3,12 @@
   flex-wrap: wrap;
   gap: var(--space-md);
   align-items: center;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
-#search-input {
+.player-database__search {
   padding: var(--space-sm);
-  flex: 1;
+  flex: 1 1 100%;
   min-width: 12rem;
 }
 
@@ -20,6 +20,7 @@
   border: none;
   display: flex;
   gap: var(--space-sm);
+  position: relative;
 }
 
 .position-filter label {
@@ -41,4 +42,10 @@
 
 .position-checkbox:focus-visible + label {
   outline: 2px solid var(--color-custom-text);
+}
+
+@media (min-width: 48rem) {
+  .player-database__search {
+    flex: 1;
+  }
 }

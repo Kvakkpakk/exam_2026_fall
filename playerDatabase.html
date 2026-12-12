@@ -16,6 +16,7 @@
         <input
           type="search"
           id="search-input"
+          class="player-database__search"
           placeholder="Search first or last name"
           aria-label="Search first or last name"
         />
@@ -61,104 +62,106 @@
           <label for="position-c">C</label>
         </fieldset>
       </search>
-      <table class="player-table">
-        <thead class="player-table__head">
-          <tr>
-            <th scope="col" aria-label="Select player"></th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="firstName"
-              >
-                First name
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="lastName"
-              >
-                Last name
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="positions"
-              >
-                Position
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="age"
-              >
-                Age
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="outsideShooting"
-              >
-                Outside shooting
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="insideShooting"
-              >
-                InsideShooting
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="passing"
-              >
-                Passing
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="rebounding"
-              >
-                Rebounding
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="perimeterDefense"
-              >
-                Perimeter defense
-              </button>
-            </th>
-            <th scope="col">
-              <button
-                class="player-table__sort-button"
-                type="button"
-                data-sort="interiorDefense"
-              >
-                Interior Defense
-              </button>
-            </th>
-          </tr>
-        </thead>
-        <tbody id="player-database-table-body"></tbody>
-      </table>
+      <div class="player-table-wrapper">
+        <table class="player-table">
+          <thead class="player-table__head">
+            <tr>
+              <th scope="col" aria-label="Select player"></th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="firstName"
+                >
+                  First name
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="lastName"
+                >
+                  Last name
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="positions"
+                >
+                <abbr title="Position">POS</abbr>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="age"
+                >
+                  Age
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="outsideShooting"
+                >
+                  <abbr title="Outside shooting">OSH</abbr>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="insideShooting"
+                >
+                  <abbr title="Inside shooting">ISH</abbr>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="passing"
+                >
+                  <abbr title="Passing">PAS</abbr>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="rebounding"
+                >
+                  <abbr title="Rebounding">REB</abbr>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="perimeterDefense"
+                >
+                  <abbr title="Perimeter defense">PD</abbr>
+                </button>
+              </th>
+              <th scope="col">
+                <button
+                  class="player-table__sort-button"
+                  type="button"
+                  data-sort="interiorDefense"
+                >
+                  <abbr title="Interior defense">ID</abbr>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="player-database-table-body"></tbody>
+        </table>
+      </div>
     </main>
     <footer>
       <p>Student project, not an official or affiliated website.</p>

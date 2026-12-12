@@ -7,5 +7,11 @@ body {
   font-size: var(--text-base);
   color: var(--color-custom-text);
   background-color: var(--color-custom-bg);
-  padding: var(--space-md);
+  padding: var(--space-sm);
+}
+
+@media (min-width: 64rem) {
+  body {
+    padding: var(--space-md);
+  }
 }
