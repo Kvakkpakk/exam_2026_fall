@@ -3,11 +3,14 @@ import { PLAYER_COUNT } from "../data/playerConfig.js";
 import { saveGame, findEmptySlot } from "./storage.js";
 
 const newGameButton = document.getElementById("new-game-button");
+const menuMessage = document.getElementById("menu-message");
+
 
 newGameButton.addEventListener("click", function () {
   const slot = findEmptySlot();
   if (slot === null) {
-    return; // all slots full, handle later
+    menuMessage.textContent = "All 3 save slots are in use.";
+    return;
   }
   const players = generatePlayers(PLAYER_COUNT);
   saveGame(slot, { playerDatabase: players });

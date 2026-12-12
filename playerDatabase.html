@@ -5,36 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./css/styles.css" />
     <title>Player Database</title>
-    <!-- The database page should handle the case where nothing is saved (someone opens it directly), for example by redirecting to index.html or showing a "start a new game first" message.-->
   </head>
   <body>
     <header class="top-bar">
-      <h1>COURTSIDE</h1>
+      <p class="site-title">COURTSIDE</p>
     </header>
     <main>
       <h1>Player database</h1>
       <search class="player-database__controls">
         <input
           type="search"
-          id="searchInput"
+          id="search-input"
           placeholder="Search first or last name"
           aria-label="Search first or last name"
         />
         <fieldset class="position-filter" aria-label="Filter by position">
-          <input type="checkbox" id="positionPg" value="pg" />
-          <label for="positionPg">PG</label>
+          <input
+            type="checkbox"
+            class="position-checkbox"
+            id="position-pg"
+            value="pg"
+          />
+          <label for="position-pg">PG</label>
 
-          <input type="checkbox" id="positionSg" value="sg" />
-          <label for="positionSg">SG</label>
+          <input
+            type="checkbox"
+            class="position-checkbox"
+            id="position-sg"
+            value="sg"
+          />
+          <label for="position-sg">SG</label>
 
-          <input type="checkbox" id="positionSf" value="sf" />
-          <label for="positionSf">SF</label>
+          <input
+            type="checkbox"
+            class="position-checkbox"
+            id="position-sf"
+            value="sf"
+          />
+          <label for="position-sf">SF</label>
 
-          <input type="checkbox" id="positionPf" value="pf" />
-          <label for="positionPf">PF</label>
+          <input
+            type="checkbox"
+            class="position-checkbox"
+            id="position-pf"
+            value="pf"
+          />
+          <label for="position-pf">PF</label>
 
-          <input type="checkbox" id="positionC" value="c" />
-          <label for="positionC">C</label>
+          <input
+            type="checkbox"
+            class="position-checkbox"
+            id="position-c"
+            value="c"
+          />
+          <label for="position-c">C</label>
         </fieldset>
       </search>
       <table class="player-table">
@@ -53,7 +77,7 @@
             <th scope="col">Interior defense</th>
           </tr>
         </thead>
-        <tbody id="playerDatabaseTableBody"></tbody>
+        <tbody id="player-database-table-body"></tbody>
       </table>
     </main>
     <footer>
