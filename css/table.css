@@ -1,0 +1,20 @@
+.player-table__sort-button {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.player-table__sort-button::after {
+  content: " ↕";
+}
+th[aria-sort="ascending"] .player-table__sort-button::after {
+  content: " ↑";
+}
+th[aria-sort="descending"] .player-table__sort-button::after {
+  content: " ↓";
+}
+th[aria-sort] .player-table__sort-button {
+  color: var(--color-accent);
+}

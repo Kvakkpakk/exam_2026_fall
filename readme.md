@@ -19,7 +19,7 @@ To get a quicker start, I copied files from other assignments this semester to u
 
 ## Use of AI
 
-I used Claude (Anthropic) during this project. It helped compile and verify the player-name database (see data credits), explained JavaScript concepts, reviewed my code for bugs, and suggested code for the save-storage module, the new-game handler, the table-rendering function, and the position filtering and filter helper functions, which I adapted. The player generator, configuration, page structure, search filtering and the rest of the code were written by me, with Claude's review and hints.
+I used Claude (Anthropic) during this project. It helped compile and verify the player-name database (see data credits), explained JavaScript concepts, reviewed my code for bugs, and suggested code for the save-storage module, the new-game handler, the table-rendering function, and the position filtering and filter helper functions, which I adapted. The player generator, configuration, page structure, search filtering and the rest of the code were written by me, with Claude's review and hints. The position filtering, sorting and filter helper functions, which I adapted.
 
 I also used the AI in Figma to make design frames based on my descriptions.
 

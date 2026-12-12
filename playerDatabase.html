@@ -65,16 +65,96 @@
         <thead class="player-table__head">
           <tr>
             <th scope="col" aria-label="Select player"></th>
-            <th scope="col">First name</th>
-            <th scope="col">Last name</th>
-            <th scope="col">Pos</th>
-            <th scope="col">Age</th>
-            <th scope="col">Outside shooting</th>
-            <th scope="col">Inside shooting</th>
-            <th scope="col">Passing</th>
-            <th scope="col">Rebounding</th>
-            <th scope="col">Perimeter defense</th>
-            <th scope="col">Interior defense</th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="firstName"
+              >
+                First name
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="lastName"
+              >
+                Last name
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="positions"
+              >
+                Position
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="age"
+              >
+                Age
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="outsideShooting"
+              >
+                Outside shooting
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="insideShooting"
+              >
+                Inside Shooting
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="passing"
+              >
+                Passing
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="rebounding"
+              >
+                Rebounding
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="perimeterDefense"
+              >
+                Perimeter defense
+              </button>
+            </th>
+            <th scope="col">
+              <button
+                class="player-table__sort-button"
+                type="button"
+                data-sort="interiorDefense"
+              >
+                Interior Defense
+              </button>
+            </th>
           </tr>
         </thead>
         <tbody id="player-database-table-body"></tbody>

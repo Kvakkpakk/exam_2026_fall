@@ -1,10 +1,15 @@
 import { loadCurrentGame } from "./storage.js";
-import { basketballAttributeNames } from "../data/playerConfig.js";
+import {
+  basketballAttributeNames,
+  positions as positionOrder,
+} from "../data/playerConfig.js";
 
+// The save the player is currently playing (null if none exists).
 const gameSave = loadCurrentGame();
 const tableBody = document.getElementById("player-database-table-body");
 let selectedIds = [];
 
+// Draws one table row per player in the given list.
 function renderTable(playerList) {
   tableBody.innerHTML = "";
 
@@ -75,15 +80,66 @@ function playerMatchesFilters(player, searchText, checkedPositions) {
   return matchesName && matchesPosition;
 }
 
-// Sets up the page: draws the table and connects search and position filters.
+// Returns a sorted copy of the player list (numbers and text both work).
+function sortPlayers(playerList, column, direction) {
+  const sortedPlayers = [...playerList];
+
+  sortedPlayers.sort(function (playerA, playerB) {
+    let result;
+
+    if (column === "positions") {
+      // Rank players by their first listed position: pg, sg, sf, pf, c.
+      result =
+        positionOrder.indexOf(playerA.positions[0]) -
+        positionOrder.indexOf(playerB.positions[0]);
+    } else if (typeof playerA[column] === "number") {
+      result = playerA[column] - playerB[column];
+    } else {
+      result = playerA[column].localeCompare(playerB[column]);
+    }
+
+    return direction === "ascending" ? result : -result;
+  });
+
+  return sortedPlayers;
+}
+
+// Sets up the page: draws the table and connects search, filter and sorting.
 function startPage() {
   const players = gameSave.playerDatabase;
-  renderTable(players);
 
   const searchInput = document.getElementById("search-input");
   const positionCheckboxes = document.querySelectorAll(".position-checkbox");
+  const sortButtons = document.querySelectorAll(".player-table__sort-button");
 
-  // Redraws the table with the players that match the current filters.
+  // Current sorting: which field, and in which direction.
+  let sortColumn = "lastName";
+  let sortDirection = "ascending";
+
+  // Clicking a header sorts by that column; clicking it again flips the direction.
+  for (const button of sortButtons) {
+    button.addEventListener("click", function () {
+      const clickedColumn = button.dataset.sort;
+
+      if (clickedColumn === sortColumn) {
+        sortDirection =
+          sortDirection === "ascending" ? "descending" : "ascending";
+      } else {
+        sortColumn = clickedColumn;
+        sortDirection = "ascending";
+      }
+
+      // Show the sort arrow only on the clicked column.
+      for (const otherButton of sortButtons) {
+        otherButton.parentElement.removeAttribute("aria-sort");
+      }
+      button.parentElement.setAttribute("aria-sort", sortDirection);
+
+      applyFilters();
+    });
+  }
+
+  // Redraws the table: filter by search and position, then sort.
   function applyFilters() {
     const searchText = searchInput.value.toLowerCase();
     const checkedPositions = getCheckedPositions(positionCheckboxes);
@@ -92,7 +148,12 @@ function startPage() {
       return playerMatchesFilters(player, searchText, checkedPositions);
     });
 
-    renderTable(filteredPlayers);
+    const sortedPlayers = sortPlayers(
+      filteredPlayers,
+      sortColumn,
+      sortDirection,
+    );
+    renderTable(sortedPlayers);
   }
 
   // Run applyFilters whenever the search text or a checkbox changes.
@@ -100,8 +161,12 @@ function startPage() {
   for (const checkbox of positionCheckboxes) {
     checkbox.addEventListener("change", applyFilters);
   }
+
+  // Draw the table for the first time.
+  applyFilters();
 }
 
+// Without a save, send the player back to the start page.
 if (gameSave === null) {
   window.location.href = "index.html";
 } else {
