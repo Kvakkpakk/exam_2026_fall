@@ -1,3 +1,5 @@
+.player-table { width: 100%; border-collapse: collapse;}
+
 .player-table__sort-button {
   background: none;
   border: none;
@@ -16,5 +18,5 @@ th[aria-sort="descending"] .player-table__sort-button::after {
   content: " ↓";
 }
 th[aria-sort] .player-table__sort-button {
-  color: var(--color-accent);
+  color: var(--color-custom-accent);
 }

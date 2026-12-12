@@ -1,14 +1,8 @@
-@font-face {
-  font-family: "Nunito";
-  src: url(../assets/fonts/Nunito.ttf) format("truetype");
-  font-weight: 200 1000;
-  font-display: swap;
-}
 :root {
   --color-custom-bg: #111315;
-  --color-custom-text: #F6EFE5;
-  --color-custom-surface: #1D2022;
-  --color-custom-accent: #F58A38;
+  --color-custom-text: #f6efe5;
+  --color-custom-surface: #1d2022;
+  --color-custom-accent: #f58a38;
 
   --font-heading: Nunito, Arial, sans-serif;
   --font-body: Nunito, Arial, sans-serif;
@@ -25,4 +19,6 @@
   --text-xl: clamp(2rem, 10vw, 4rem);
 
   --border-radius-sm: 12px;
+
+  --layout-max-width: 75rem;
 }
