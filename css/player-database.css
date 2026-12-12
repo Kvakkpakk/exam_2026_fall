@@ -10,6 +10,8 @@
   padding: var(--space-sm);
   flex: 1 1 100%;
   min-width: 12rem;
+  border: 1px solid var(--color-custom-accent);
+  border-radius: var(--border-radius-sm);
 }
 
 .player-database__search:focus {
@@ -41,7 +43,7 @@
 }
 
 .position-checkbox:focus-visible + label {
-  outline: 2px solid var(--color-custom-text);
+  outline: 2px solid var(--color-custom-accent);
 }
 
 @media (min-width: 48rem) {

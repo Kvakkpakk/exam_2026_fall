@@ -8,6 +8,18 @@
   margin-inline: auto;
 }
 
+.top-bar__link {
+  color: var(--color-custom-accent);
+  text-decoration: none;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-custom-accent);
+  border-radius: var(--border-radius-sm);
+}
+
+.top-bar__link:focus {
+  outline: 2px solid var(--color-custom-accent);
+}
+
 .site-title {
   font-family: var(--font-heading);
   font-size: var(--text-lg);

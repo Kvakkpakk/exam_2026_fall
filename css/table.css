@@ -45,7 +45,7 @@ abbr {
 }
 
 .player-table td {
-  padding: var(--space-md);
+  padding: var(--space-sm);
   text-align: center;
 }
 .player-table th:nth-child(2),
@@ -60,18 +60,10 @@ abbr {
 }
 
 .player-table tbody tr:hover {
-  background-color: color-mix(
-    in srgb,
-    var(--color-custom-accent) 15%,
-    transparent
-  );
+  background-color: var(--color-hover-accent);
 }
 
 @media (min-width: 48rem) {
-  .player-table th {
-    padding: var(--space-sm);
-  }
-
   .player-table td {
     padding: var(--space-md);
   }

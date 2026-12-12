@@ -31,3 +31,11 @@ export function findEmptySlot() {
   }
   return null;
 }
+
+// Removes all save slots and the current-slot marker.
+export function clearAllGames() {
+  for (let slot = 1; slot <= SLOT_COUNT; slot++) {
+    localStorage.removeItem(SAVE_KEY_PREFIX + slot);
+  }
+  localStorage.removeItem(CURRENT_SLOT_KEY);
+}
